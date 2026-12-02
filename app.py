@@ -1,6 +1,7 @@
 import numpy as np
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 from scipy.optimize import linprog, milp, Bounds, LinearConstraint
 
 # Configuração da página
@@ -528,6 +529,138 @@ if st.button("🚀 Otimizar produção", type="primary"):
                                     f"{recheio_restante_simulado:.0f} g",
                                     f"{percentual_recheio_simulado:.1f}% utilizado"
                                 )
+                            
+                            # 15. Análise comparativa dos cenários
+                            st.divider()
+                            st.header("📊 Análise comparativa dos cenários")
+
+                            # GRÁFICO 1 - Comparação dos lucros
+                            st.subheader("1. Lucro original versus simulado")
+
+                            dados_lucro = pd.DataFrame({
+                                "Cenário": ["Original", "Simulado"],
+                                "Lucro (R$)": [
+                                    lucro_maximo,
+                                    lucro_simulado
+                                ]
+                            })
+
+                            fig_lucro = px.bar(
+                                dados_lucro,
+                                x="Cenário",
+                                y="Lucro (R$)",
+                                text_auto=".2f",
+                                title="Comparação do lucro máximo",
+                                labels={
+                                    "Cenário": "Cenário",
+                                    "Lucro (R$)": "Lucro (R$)"
+                                }
+                            )
+
+                            st.plotly_chart(
+                                fig_lucro,
+                                width="stretch"
+                            )
+
+                            # GRÁFICO 2 - Comparação das quantidades
+                            st.subheader("2. Quantidades produzidas")
+
+                            dados_producao = pd.DataFrame({
+                                "Produto": df["Produto"].values,
+                                "Original": quantidades,
+                                "Simulado": quantidades_simuladas
+                            })
+
+                            dados_producao = dados_producao.melt(
+                                id_vars="Produto",
+                                var_name="Cenário",
+                                value_name="Quantidade"
+                            )
+
+                            fig_producao = px.bar(
+                                dados_producao,
+                                x="Produto",
+                                y="Quantidade",
+                                color="Cenário",
+                                barmode="group",
+                                text_auto=True,
+                                title="Comparação da produção por produto"
+                            )
+
+                            st.plotly_chart(
+                                fig_producao,
+                                width="stretch"
+                            )
+
+                            # GRÁFICO 3 - Consumo dos ingredientes
+                            st.subheader("3. Consumo dos ingredientes")
+
+                            dados_consumo = pd.DataFrame([
+                                {
+                                    "Cenário": "Original",
+                                    "Ingrediente": "Massa",
+                                    "Situação": "Utilizado",
+                                    "Quantidade (g)": massa_utilizada
+                                },
+                                {
+                                    "Cenário": "Original",
+                                    "Ingrediente": "Massa",
+                                    "Situação": "Restante",
+                                    "Quantidade (g)": massa_restante
+                                },
+                                {
+                                    "Cenário": "Original",
+                                    "Ingrediente": "Recheio",
+                                    "Situação": "Utilizado",
+                                    "Quantidade (g)": recheio_utilizado
+                                },
+                                {
+                                    "Cenário": "Original",
+                                    "Ingrediente": "Recheio",
+                                    "Situação": "Restante",
+                                    "Quantidade (g)": recheio_restante
+                                },
+                                {
+                                    "Cenário": "Simulado",
+                                    "Ingrediente": "Massa",
+                                    "Situação": "Utilizado",
+                                    "Quantidade (g)": massa_utilizada_simulada
+                                },
+                                {
+                                    "Cenário": "Simulado",
+                                    "Ingrediente": "Massa",
+                                    "Situação": "Restante",
+                                    "Quantidade (g)": massa_restante_simulada
+                                },
+                                {
+                                    "Cenário": "Simulado",
+                                    "Ingrediente": "Recheio",
+                                    "Situação": "Utilizado",
+                                    "Quantidade (g)": recheio_utilizado_simulado
+                                },
+                                {
+                                    "Cenário": "Simulado",
+                                    "Ingrediente": "Recheio",
+                                    "Situação": "Restante",
+                                    "Quantidade (g)": recheio_restante_simulado
+                                }
+                            ])
+
+                            fig_consumo = px.bar(
+                                dados_consumo,
+                                x="Ingrediente",
+                                y="Quantidade (g)",
+                                color="Situação",
+                                facet_col="Cenário",
+                                barmode="stack",
+                                text_auto=True,
+                                title="Utilização e saldo dos ingredientes"
+                            )
+
+                            st.plotly_chart(
+                                fig_consumo,
+                                width="stretch"
+                            )
 
                         else:
                             st.error(
