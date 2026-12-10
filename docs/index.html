@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAD Salgados | Sistema de Apoio à Decisão</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f7f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #713d2b;
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #f3c66b;
+            color: #382419;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .botao:hover {
+            background: #e8b94f;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        h2 {
+            color: #713d2b;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .tecnologias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tecnologias span {
+            background: #f1e5dc;
+            color: #713d2b;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #382419;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer a {
+            color: #f3c66b;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥟 SAD Salgados</h1>
+    <p>
+        Sistema de Apoio à Decisão para auxiliar uma
+        vendedora autônoma de salgados no planejamento
+        da produção e na análise de custos e lucros.
+    </p>
+
+    <a class="botao"
+       href="https://sad-salgados-ufrn.streamlit.app/"
+       target="_blank">
+        Acessar o sistema
+    </a>
+</header>
+
+<main>
+
+    <section>
+        <h2>Sobre o projeto</h2>
+        <p>
+            O SAD Salgados é um sistema desenvolvido com o objetivo
+            de apoiar a gestão de um pequeno negócio de produção e
+            comercialização de salgados.
+        </p>
+        <p>
+            A ferramenta utiliza dados de produtos, custos, preços
+            e disponibilidade de recursos para auxiliar na tomada
+            de decisões relacionadas à produção e à lucratividade.
+        </p>
+    </section>
+
+    <section>
+        <h2>Problema abordado</h2>
+        <p>
+            Pequenos empreendedores frequentemente precisam decidir
+            quanto produzir, considerando recursos limitados,
+            custos de fabricação e diferentes preços de venda.
+        </p>
+        <p>
+            O projeto busca oferecer apoio a essas decisões por meio
+            de cálculos e modelos de otimização, facilitando o
+            planejamento da produção.
+        </p>
+    </section>
+
+    <section>
+        <h2>Principais funcionalidades</h2>
+        <ul>
+            <li>Cadastro e edição de produtos e preços.</li>
+            <li>Registro de custos de ingredientes e preparo.</li>
+            <li>Controle de disponibilidade de recursos.</li>
+            <li>Cálculo dos custos de produção.</li>
+            <li>Otimização da produção pelo método Simplex Dual.</li>
+            <li>Otimização com Programação Linear Inteira.</li>
+            <li>Comparação dos resultados e dos planos de produção.</li>
+            <li>Simulação de cenários para apoiar decisões.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Tecnologias utilizadas</h2>
+        <div class="tecnologias">
+            <span>Python</span>
+            <span>Streamlit</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>SciPy</span>
+            <span>Plotly</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Equipe de desenvolvimento</h2>
+        <p>
+            <strong>Integrantes:</strong> Laian Kevin Silva do Rosário
+        </p>
+        <p>
+            <strong>Curso:</strong> Bacharelado em Sistemas de Informação.
+        </p>
+        <p>
+            <strong>Instituição:</strong> Universidade Federal do Rio Grande do Norte (UFRN).
+        </p>
+    </section>
+
+    <section>
+        <h2>Acesse o projeto</h2>
+        <p>
+            Para conhecer o funcionamento do sistema, acesse
+            a aplicação publicada.
+        </p>
+        <a class="botao"
+           href="https://sad-salgados-ufrn.streamlit.app/"
+           target="_blank">
+            Abrir SAD Salgados
+        </a>
+        <p style="margin-top: 20px;">
+            <a href="https://github.com/LaianKevin/Sistema-de-Gest-o-e-Apoio-Decis-o-para-Vendedora-Aut-noma-de-Salgados"
+               target="_blank">
+                Repositório do projeto no GitHub
+            </a>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>SAD Salgados — Sistema de Apoio à Decisão</p>
+    <p>Projeto acadêmico | UFRN</p>
+</footer>
+
+</body>
+</html>
