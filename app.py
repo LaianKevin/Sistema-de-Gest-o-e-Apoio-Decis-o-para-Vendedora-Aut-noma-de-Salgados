@@ -1028,11 +1028,34 @@ with col2:
 
 st.divider()
 
+tipo_venda = st.radio(
+    "Qual cenário de venda deseja otimizar?",
+    ["Consumo", "Revenda"],
+    horizontal=True
+)
 
 # Executar otimização
 if st.button("🚀 Otimizar produção", type="primary"):
 
     df = produtos.copy()
+
+    # Incorporar os custos calculados por produto
+    df = df.merge(
+        resultado_custos_produtos[
+            ["Produto", "Custo total (R$)"]
+        ],
+        on="Produto",
+        how="left"
+    )
+
+    # Selecionar o preço conforme o cenário de venda
+    if tipo_venda == "Consumo":
+        df["Preco_venda"] = df["Preco_consumo"]
+    else:
+        df["Preco_venda"] = df["Preco_revenda"]
+
+    # Utilizar o custo total calculado
+    df["Custo_unitario"] = df["Custo total (R$)"]
 
     # Limpar nomes
     df["Produto"] = (
@@ -1148,6 +1171,7 @@ if st.button("🚀 Otimizar produção", type="primary"):
                     lucros,
                     quantidades_continuas
                 )
+                
 
                 # 6. Preparar os limites das variáveis inteiras
                 limites_inferiores = np.zeros(len(df))
@@ -1177,7 +1201,18 @@ if st.button("🚀 Otimizar produção", type="primary"):
                 if resultado_inteiro.success:
 
                     quantidades = np.rint(resultado_inteiro.x)
-                    st.write("Quantidades encontradas:", quantidades)
+                    st.write("Quantidades encontradas:")
+
+                    tabela_quantidades = pd.DataFrame({
+                    "Produto": df["Produto"].values,
+                    "Quantidade produzida": quantidades
+                    })
+
+                    st.dataframe(
+                        tabela_quantidades,
+                        hide_index=True,
+                        use_container_width=True
+                    )
 
                     # 8. Validar a solução inteira
                     consumo = matriz_restricoes @ quantidades
@@ -1240,6 +1275,26 @@ if st.button("🚀 Otimizar produção", type="primary"):
                         col2.metric(
                             "Programação Linear Inteira",
                             f"R$ {lucro_maximo:.2f}"
+                        )
+
+                        # Comparação das quantidades produzidas
+                        st.write("### Quantidades por método")
+
+                        tabela_comparacao = pd.DataFrame({
+                            "Produto": df["Produto"].values,
+                            "Simplex Dual": quantidades_continuas,
+                            "Programação Inteira": quantidades
+                        })
+
+                        tabela_comparacao = tabela_comparacao[
+                            (tabela_comparacao["Simplex Dual"] > 0.000001)
+                            | (tabela_comparacao["Programação Inteira"] > 0)
+                        ]
+
+                        st.dataframe(
+                            tabela_comparacao,
+                            hide_index=True,
+                            use_container_width=True
                         )
 
                         # 11. Exibir plano de produção
@@ -1580,3 +1635,54 @@ if st.button("🚀 Otimizar produção", type="primary"):
             st.divider()
 
             st.caption("SAD Salgados - Projeto acadêmico")
+
+
+# ==========================================
+# SOBRE O SISTEMA E EQUIPE DE DESENVOLVIMENTO
+# ==========================================
+
+st.divider()
+
+st.header("ℹ️ Sobre o SAD Salgados")
+
+st.write(
+    """
+    O SAD Salgados é um Sistema de Apoio à Decisão desenvolvido
+    para auxiliar uma vendedora autônoma na gestão da produção
+    e comercialização de salgados.
+
+    O sistema permite analisar custos de produção, preços de venda,
+    recursos disponíveis e demanda, buscando identificar combinações
+    de produção que proporcionem maior lucratividade.
+
+    Para isso, utiliza métodos de Pesquisa Operacional,
+    incluindo o Simplex Dual e a Programação Linear Inteira.
+    """
+)
+
+st.subheader("🛠️ Tecnologias utilizadas")
+
+st.write(
+    "Python, Streamlit, Pandas, NumPy, SciPy e Plotly."
+)
+
+st.divider()
+
+st.header("👥 Equipe de Desenvolvimento")
+
+st.write("**Integrantes:**")
+st.write("- Laian Kevin Silva do Rosário")
+
+st.write("**Curso:** Bacharelado em Sistemas de Informação")
+st.write("**Instituição:** Universidade Federal do Rio Grande do Norte (UFRN)")
+
+st.subheader("📧 Contato")
+
+st.write("**E-mail:** kevin.silva.701@ufrn.edu.br")
+
+st.write(
+    "**Repositório GitHub:** "
+    "[Acessar projeto](https://github.com/LaianKevin/"
+    "Sistema-de-Gest-o-e-Apoio-Decis-o-para-Vendedora-Aut-noma-de-Salgados)"
+)
+
