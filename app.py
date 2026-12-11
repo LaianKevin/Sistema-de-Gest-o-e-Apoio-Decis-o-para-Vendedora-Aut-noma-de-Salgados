@@ -70,11 +70,13 @@ with st.expander("📖 Como utilizar o SAD Salgados"):
 
 st.divider()
 
-st.header("📊 Otimização da Produção - Método Simplex")
+st.header("📋 Dados para o planejamento da produção")
 
-st.write(
-    "Cadastre os produtos, informe seus custos e preços, "
-    "e encontre a combinação que maximiza o lucro."
+st.info(
+    "Comece conferindo o cadastro dos produtos, os preços dos "
+    "ingredientes e as receitas. Depois, informe os recursos "
+    "disponíveis e execute a otimização para obter uma sugestão "
+    "de produção mais lucrativa."
 )
 
 
@@ -114,7 +116,7 @@ dados_iniciais = pd.DataFrame([
     "Demanda_maxima"
 ])
 
-st.subheader("1. Cadastro dos produtos")
+st.subheader("1. 🍽️ Cadastro dos produtos")
 
 st.caption(
     "Cadastre e edite as variedades de salgados. "
@@ -166,7 +168,8 @@ produtos = st.data_editor(
 
 # Cadastro de custos dos ingredientes
 
-st.subheader("2. Cadastro de custos e ingredientes")
+st.divider()
+st.subheader("2. 🧾 Cadastro de custos e ingredientes")
 
 st.caption(
     "Os preços iniciais são referências baseadas nos valores "
@@ -272,7 +275,7 @@ st.caption(
 
 st.divider()
 
-st.subheader("3. Receitas das massas")
+st.subheader("3. 🥣 Receitas das massas")
 
 st.write(
     "Informe os ingredientes utilizados em cada preparação. "
