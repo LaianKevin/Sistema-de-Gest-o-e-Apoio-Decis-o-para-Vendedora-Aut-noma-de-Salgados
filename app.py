@@ -19,6 +19,55 @@ st.write(
     "produção e gestão de salgados."
 )
 
+with st.expander("📖 Como utilizar o SAD Salgados"):
+    st.markdown("""
+    ### Bem-vindo ao SAD Salgados!
+
+    O sistema ajuda a calcular custos, planejar a produção
+    e identificar combinações de salgados que proporcionem
+    maior lucratividade.
+
+    **Siga estas etapas para utilizar o sistema:**
+
+    **1. Cadastro dos produtos**
+    - Confira os produtos cadastrados.
+    - Edite preços, tipos de preparo e quantidades utilizadas.
+    - Informe a demanda máxima quando desejar limitar a produção.
+
+    **2. Custos e ingredientes**
+    - Confira os preços dos ingredientes.
+    - Atualize os valores conforme suas compras.
+    - Altere as receitas e os rendimentos quando necessário.
+
+    **3. Custos de produção**
+    - Confira os custos de massa, recheio, óleo e empanamento.
+    - Informe os custos e estoques dos recheios preparados.
+    - Confira o custo total estimado de cada produto.
+
+    **4. Disponibilidade de recursos**
+    - Informe a quantidade de massa disponível em gramas.
+    - Informe a quantidade de recheio disponível em gramas.
+
+    **5. Otimização da produção**
+    - Escolha o cenário de venda: consumo ou revenda.
+    - Clique em "Otimizar produção".
+    - Aguarde o cálculo dos métodos de otimização.
+
+    **6. Interpretação dos resultados**
+    - Compare os resultados do Simplex Dual e da Programação Linear Inteira.
+    - Consulte o plano de produção recomendado.
+    - Analise lucro, faturamento e custos.
+
+    **7. Simulação de cenários**
+    - Informe outras quantidades de massa e recheio.
+    - Compare os resultados simulados com o cenário original.
+    - Observe os gráficos e as diferenças de lucro.
+
+    **Observação:** os valores iniciais podem conter estimativas.
+    Confira e atualize os dados antes de utilizar os resultados
+    como referência para decisões reais.
+    """)
+
 st.divider()
 
 st.header("📊 Otimização da Produção - Método Simplex")
