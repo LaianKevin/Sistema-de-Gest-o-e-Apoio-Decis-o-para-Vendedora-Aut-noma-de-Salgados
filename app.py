@@ -23,49 +23,59 @@ with st.expander("📖 Como utilizar o SAD Salgados"):
     st.markdown("""
     ### Bem-vindo ao SAD Salgados!
 
-    O sistema ajuda a calcular custos, planejar a produção
-    e identificar combinações de salgados que proporcionem
-    maior lucratividade.
+    O sistema auxilia no cálculo dos custos de produção, no planejamento
+    e na otimização da produção de salgados, buscando a combinação
+    de produtos que proporcione maior lucratividade.
 
     **Siga estas etapas para utilizar o sistema:**
 
     **1. Cadastro dos produtos**
     - Confira os produtos cadastrados.
-    - Edite preços, tipos de preparo e quantidades utilizadas.
+    - Edite preços de venda, tipos de preparo e quantidades utilizadas.
     - Informe a demanda máxima quando desejar limitar a produção.
+    - Clique no cadastro para expandir ou ocultar a tabela.
 
     **2. Custos e ingredientes**
     - Confira os preços dos ingredientes.
     - Atualize os valores conforme suas compras.
     - Altere as receitas e os rendimentos quando necessário.
+    - Utilize as tabelas expansíveis para consultar ou editar os dados.
 
     **3. Custos de produção**
     - Confira os custos de massa, recheio, óleo e empanamento.
     - Informe os custos e estoques dos recheios preparados.
-    - Confira o custo total estimado de cada produto.
+    - Consulte o custo total estimado de cada produto.
 
     **4. Disponibilidade de recursos**
     - Informe a quantidade de massa disponível em gramas.
     - Informe a quantidade de recheio disponível em gramas.
+    - Esses valores serão utilizados como limites para a otimização.
 
     **5. Otimização da produção**
-    - Escolha o cenário de venda: consumo ou revenda.
+    - Escolha o cenário de venda:
+        - **Consumo:** considera os preços de venda direta ao consumidor.
+        - **Revenda:** considera os preços praticados para quem compra os salgados para revender.
     - Clique em "Otimizar produção".
-    - Aguarde o cálculo dos métodos de otimização.
+    - Aguarde o processamento dos métodos de otimização.
 
     **6. Interpretação dos resultados**
+    - Consulte o plano de produção recomendado, com quantidades inteiras.
     - Compare os resultados do Simplex Dual e da Programação Linear Inteira.
-    - Consulte o plano de produção recomendado.
-    - Analise lucro, faturamento e custos.
+    - Analise o lucro estimado, o faturamento e os custos de produção.
+    - Confira o consumo e os recursos restantes.
 
     **7. Simulação de cenários**
+    - Abra a seção "Simular outro cenário".
     - Informe outras quantidades de massa e recheio.
+    - Execute a otimização para avaliar as novas condições.
     - Compare os resultados simulados com o cenário original.
-    - Observe os gráficos e as diferenças de lucro.
 
     **Observação:** os valores iniciais podem conter estimativas.
     Confira e atualize os dados antes de utilizar os resultados
     como referência para decisões reais.
+
+    Os resultados representam estimativas matemáticas e dependem
+    da qualidade dos dados cadastrados e das restrições informadas.
     """)
 
 st.divider()
@@ -116,248 +126,235 @@ dados_iniciais = pd.DataFrame([
     "Demanda_maxima"
 ])
 
-st.subheader("1. 🍽️ Cadastro dos produtos")
+with st.expander("🍽️ Cadastro dos produtos", expanded=False):
 
-st.caption(
-    "Cadastre e edite as variedades de salgados. "
-    "Os preços dos minis são por unidade. "
-    "A demanda máxima pode ser informada posteriormente."
-)
+    st.caption(
+        "Cadastre e edite as variedades de salgados. "
+        "Os preços dos minis são por unidade. "
+        "A demanda máxima pode ser informada posteriormente."
+    )
 
-produtos = st.data_editor(
-    dados_iniciais,
-    num_rows="dynamic",
-    width="stretch",
-    hide_index=True,
-    column_config={
-        "Produto": st.column_config.TextColumn("Nome do produto"),
-        "Categoria": st.column_config.SelectboxColumn(
-            "Categoria",
-            options=["Normal", "Mini"]
-        ),
-        "Recheio": st.column_config.TextColumn("Recheio"),
-        "Preparo": st.column_config.SelectboxColumn(
-            "Preparo",
-            options=["Frito", "Forno"]
-        ),
-        "Preco_consumo": st.column_config.NumberColumn(
-            "Preço consumo (R$)",
-            min_value=0.0,
-            format="R$ %.2f"
-        ),
-        "Preco_revenda": st.column_config.NumberColumn(
-            "Preço revenda (R$)",
-            min_value=0.0,
-            format="R$ %.2f"
-        ),
-        "Massa_g": st.column_config.NumberColumn(
-            "Massa por unidade (g)",
-            min_value=0.0
-        ),
-        "Recheio_g": st.column_config.NumberColumn(
-            "Recheio por unidade (g)",
-            min_value=0.0
-        ),
-        "Demanda_maxima": st.column_config.NumberColumn(
-            "Demanda máxima (unidades)",
-            min_value=0.0
-        )
-    }
-)
+    produtos = st.data_editor(
+        dados_iniciais,
+        num_rows="dynamic",
+        width="stretch",
+        hide_index=True,
+        column_config={
+            "Produto": st.column_config.TextColumn("Nome do produto"),
+            "Categoria": st.column_config.SelectboxColumn(
+                "Categoria",
+                options=["Normal", "Mini"]
+            ),
+            "Recheio": st.column_config.TextColumn("Recheio"),
+            "Preparo": st.column_config.SelectboxColumn(
+                "Preparo",
+                options=["Frito", "Forno"]
+            ),
+            "Preco_consumo": st.column_config.NumberColumn(
+                "Preço consumo (R$)",
+                min_value=0.0,
+                format="R$ %.2f"
+            ),
+            "Preco_revenda": st.column_config.NumberColumn(
+                "Preço revenda (R$)",
+                min_value=0.0,
+                format="R$ %.2f"
+            ),
+            "Massa_g": st.column_config.NumberColumn(
+                "Massa por unidade (g)",
+                min_value=0.0
+            ),
+            "Recheio_g": st.column_config.NumberColumn(
+                "Recheio por unidade (g)",
+                min_value=0.0
+            ),
+            "Demanda_maxima": st.column_config.NumberColumn(
+                "Demanda máxima (unidades)",
+                min_value=0.0
+            )
+        }
+    )
 
 
 # Cadastro de custos dos ingredientes
-
 st.divider()
-st.subheader("2. 🧾 Cadastro de custos e ingredientes")
 
-st.caption(
-    "Os preços iniciais são referências baseadas nos valores "
-    "informados. Altere o preço adotado conforme suas compras."
-)
+with st.expander("🧾 Cadastro de custos e ingredientes", expanded=False):
 
-dados_ingredientes = pd.DataFrame({
-    "Categoria": [
-        "Recheio", "Recheio", "Recheio", "Recheio", "Recheio",
-        "Massa", "Massa", "Massa", "Massa", "Massa",
-        "Massa", "Massa", "Massa",
-        "Fritura"
-    ],
-    "Ingrediente": [
-        "Carne bovina",
-        "Frango",
-        "Queijo de manteiga",
-        "Presunto",
-        "Salsicha",
-        "Margarina",
-        "Farinha de trigo",
-        "Fermento biológico",
-        "Ovo",
-        "Açúcar",
-        "Sal",
-        "Leite",
-        "Farinha de rosca",
-        "Óleo de soja"
-    ],
-    "Unidade": [
-        "R$/kg", "R$/kg", "R$/kg", "R$/kg", "R$/kg",
-        "R$/kg", "R$/kg", "R$/kg", "R$/un", "R$/kg",
-        "R$/kg", "R$/L", "R$/kg", "R$/L"
-    ],
-    "Preco_minimo": [
-        36.00, 11.99, 29.90, 25.80, 11.00,
-        7.67, 3.29, 71.92, 0.50, 2.99,
-        2.69, 4.79, 12.00, 9.99
-    ],
-    "Preco_maximo": [
-        56.00, 28.00, 53.00, 49.90, 18.00,
-        14.93, 5.99, 92.72, 0.80, 4.50,
-        3.99, 5.99, 12.00, 11.67
-    ],
-    "Preco_adotado": [
-        46.00, 20.00, 41.45, 37.85, 14.50,
-        11.30, 4.64, 82.32, 0.65, 3.75,
-        3.34, 5.39, 12.00, 10.83
-    ],
-    "Origem": [
-        "Estimativa", "Estimativa", "Estimativa",
-        "Estimativa", "Estimativa", "Estimativa",
-        "Estimativa", "Estimativa", "Estimativa",
-        "Estimativa", "Estimativa", "Estimativa",
-        "Informado", "Estimativa"
-    ]
-})
+    st.caption(
+        "Os preços iniciais são referências baseadas nos valores "
+        "informados. Altere o preço adotado conforme suas compras."
+    )
 
-ingredientes = st.data_editor(
-    dados_ingredientes,
-    num_rows="dynamic",
-    width="stretch",
-    hide_index=True,
-    key="tabela_ingredientes",
-    column_config={
-        "Categoria": st.column_config.TextColumn(
-            "Categoria"
-        ),
-        "Ingrediente": st.column_config.TextColumn(
-            "Ingrediente"
-        ),
-        "Unidade": st.column_config.TextColumn(
-            "Unidade"
-        ),
-        "Preco_minimo": st.column_config.NumberColumn(
-            "Preço mínimo",
-            min_value=0.0,
-            format="R$ %.2f"
-        ),
-        "Preco_maximo": st.column_config.NumberColumn(
-            "Preço máximo",
-            min_value=0.0,
-            format="R$ %.2f"
-        ),
-        "Preco_adotado": st.column_config.NumberColumn(
-            "Preço adotado",
-            min_value=0.0,
-            format="R$ %.2f"
-        ),
-        "Origem": st.column_config.TextColumn(
-            "Origem do valor"
-        )
-    }
-)
+    dados_ingredientes = pd.DataFrame({
+        "Categoria": [
+            "Recheio", "Recheio", "Recheio", "Recheio", "Recheio",
+            "Massa", "Massa", "Massa", "Massa", "Massa",
+            "Massa", "Massa", "Massa",
+            "Fritura"
+        ],
+        "Ingrediente": [
+            "Carne bovina",
+            "Frango",
+            "Queijo de manteiga",
+            "Presunto",
+            "Salsicha",
+            "Margarina",
+            "Farinha de trigo",
+            "Fermento biológico",
+            "Ovo",
+            "Açúcar",
+            "Sal",
+            "Leite",
+            "Farinha de rosca",
+            "Óleo de soja"
+        ],
+        "Unidade": [
+            "R$/kg", "R$/kg", "R$/kg", "R$/kg", "R$/kg",
+            "R$/kg", "R$/kg", "R$/kg", "R$/un", "R$/kg",
+            "R$/kg", "R$/L", "R$/kg", "R$/L"
+        ],
+        "Preco_minimo": [
+            36.00, 11.99, 29.90, 25.80, 11.00,
+            7.67, 3.29, 71.92, 0.50, 2.99,
+            2.69, 4.79, 12.00, 9.99
+        ],
+        "Preco_maximo": [
+            56.00, 28.00, 53.00, 49.90, 18.00,
+            14.93, 5.99, 92.72, 0.80, 4.50,
+            3.99, 5.99, 12.00, 11.67
+        ],
+        "Preco_adotado": [
+            46.00, 20.00, 41.45, 37.85, 14.50,
+            11.30, 4.64, 82.32, 0.65, 3.75,
+            3.34, 5.39, 12.00, 10.83
+        ],
+        "Origem": [
+            "Estimativa", "Estimativa", "Estimativa",
+            "Estimativa", "Estimativa", "Estimativa",
+            "Estimativa", "Estimativa", "Estimativa",
+            "Estimativa", "Estimativa", "Estimativa",
+            "Informado", "Estimativa"
+        ]
+    })
 
-st.caption(
-    "Os preços adotados são valores iniciais editáveis. "
-    "Eles ainda não são utilizados nos cálculos de lucro."
-)
+    ingredientes = st.data_editor(
+        dados_ingredientes,
+        num_rows="dynamic",
+        width="stretch",
+        hide_index=True,
+        key="tabela_ingredientes",
+        column_config={
+            "Categoria": st.column_config.TextColumn("Categoria"),
+            "Ingrediente": st.column_config.TextColumn("Ingrediente"),
+            "Unidade": st.column_config.TextColumn("Unidade"),
+            "Preco_minimo": st.column_config.NumberColumn(
+                "Preço mínimo", min_value=0.0, format="R$ %.2f"
+            ),
+            "Preco_maximo": st.column_config.NumberColumn(
+                "Preço máximo", min_value=0.0, format="R$ %.2f"
+            ),
+            "Preco_adotado": st.column_config.NumberColumn(
+                "Preço adotado", min_value=0.0, format="R$ %.2f"
+            ),
+            "Origem": st.column_config.TextColumn("Origem do valor")
+        }
+    )
+
+    st.caption(
+        "Os preços adotados são valores iniciais editáveis. "
+        "Eles ainda não são utilizados nos cálculos de lucro."
+    )
+
 
 
 # Cadastro das receitas de massa
 
 st.divider()
 
-st.subheader("3. 🥣 Receitas das massas")
 
-st.write(
-    "Informe os ingredientes utilizados em cada preparação. "
-    "As quantidades podem ser alteradas conforme a receita real."
-)
+with st.expander("🥣 Receitas das massas", expanded=False):
 
+    st.write(
+        "Informe os ingredientes utilizados em cada preparação. "
+        "As quantidades podem ser alteradas conforme a receita real."
+    )
 
-dados_receitas = pd.DataFrame({
-    "Receita": [
-        "Fritura",
-        "Fritura",
-        "Forno",
-        "Forno",
-        "Forno",
-        "Forno",
-        "Forno",
-        "Forno",
-        "Forno",
-        "Empada",
-        "Empada",
-        "Empada"
-    ],
-    "Ingrediente": [
-        "Farinha de trigo",
-        "Margarina",
-        "Margarina",
-        "Farinha de trigo",
-        "Ovo",
-        "Açúcar",
-        "Sal",
-        "Leite",
-        "Fermento biológico",
-        "Margarina",
-        "Farinha de trigo",
-        "Ovo"
-    ],
-    "Quantidade": [
-        2200.0,
-        100.0,
-        100.0,
-        1200.0,
-        2.0,
-        100.0,
-        50.0,
-        500.0,
-        50.0,
-        800.0,
-        1200.0,
-        2.0
-    ],
-    "Unidade": [
-        "g", "g", "g", "g", "un", "g", "g", "ml", "g",
-        "g", "g", "un"
-    ]
-})
+    dados_receitas = pd.DataFrame({
+        "Receita": [
+            "Fritura",
+            "Fritura",
+            "Forno",
+            "Forno",
+            "Forno",
+            "Forno",
+            "Forno",
+            "Forno",
+            "Forno",
+            "Empada",
+            "Empada",
+            "Empada"
+        ],
+        "Ingrediente": [
+            "Farinha de trigo",
+            "Margarina",
+            "Margarina",
+            "Farinha de trigo",
+            "Ovo",
+            "Açúcar",
+            "Sal",
+            "Leite",
+            "Fermento biológico",
+            "Margarina",
+            "Farinha de trigo",
+            "Ovo"
+        ],
+        "Quantidade": [
+            2200.0,
+            100.0,
+            100.0,
+            1200.0,
+            2.0,
+            100.0,
+            50.0,
+            500.0,
+            50.0,
+            800.0,
+            1200.0,
+            2.0
+        ],
+        "Unidade": [
+            "g", "g", "g", "g", "un", "g", "g", "ml", "g",
+            "g", "g", "un"
+        ]
+    })
 
+    receitas = st.data_editor(
+        dados_receitas,
+        num_rows="dynamic",
+        width="stretch",
+        hide_index=True,
+        key="tabela_receitas",
+        column_config={
+            "Receita": st.column_config.SelectboxColumn(
+                "Tipo de massa",
+                options=["Fritura", "Forno"]
+            ),
+            "Ingrediente": st.column_config.SelectboxColumn(
+                "Ingrediente",
+                options=ingredientes["Ingrediente"].tolist()
+            ),
+            "Quantidade": st.column_config.NumberColumn(
+                "Quantidade",
+                min_value=0.0
+            ),
+            "Unidade": st.column_config.SelectboxColumn(
+                "Unidade",
+                options=["g", "ml", "un"]
+            )
+        }
+    )
 
-receitas = st.data_editor(
-    dados_receitas,
-    num_rows="dynamic",
-    width="stretch",
-    hide_index=True,
-    key="tabela_receitas",
-    column_config={
-        "Receita": st.column_config.SelectboxColumn(
-            "Tipo de massa",
-            options=["Fritura", "Forno"]
-        ),
-        "Ingrediente": st.column_config.SelectboxColumn(
-            "Ingrediente",
-            options=ingredientes["Ingrediente"].tolist()
-        ),
-        "Quantidade": st.column_config.NumberColumn(
-            "Quantidade",
-            min_value=0.0
-        ),
-        "Unidade": st.column_config.SelectboxColumn(
-            "Unidade",
-            options=["g", "ml", "un"]
-        )
-    }
-)
 
 col1, col2 = st.columns(2)
 
@@ -732,82 +729,83 @@ else:
     st.info("Nenhum custo de embalagem será considerado neste pedido.")
 
 
-st.subheader("Cadastro e estoque de recheios")
 
-dados_recheios = pd.DataFrame([
-    {
-        "Recheio": "Frango",
-        "Custo_kg": 0.0,
-        "Estoque_kg": 0.0,
-        "Origem": "A definir"
-    },
-    {
-        "Recheio": "Carne bovina",
-        "Custo_kg": 0.0,
-        "Estoque_kg": 0.0,
-        "Origem": "A definir"
-    },
-    {
-        "Recheio": "Queijo de manteiga",
-        "Custo_kg": 0.0,
-        "Estoque_kg": 0.0,
-        "Origem": "A definir"
-    },
-    {
-        "Recheio": "Presunto",
-        "Custo_kg": 0.0,
-        "Estoque_kg": 0.0,
-        "Origem": "A definir"
-    },
-    {
-        "Recheio": "Salsicha",
-        "Custo_kg": 0.0,
-        "Estoque_kg": 0.0,
-        "Origem": "A definir"
-    }
-])
+with st.expander("🥩 Cadastro e estoque de recheios", expanded=False):
 
-recheios = st.data_editor(
-    dados_recheios,
-    num_rows="dynamic",
-    use_container_width=True,
-    hide_index=True,
-    key="tabela_recheios",
-    column_config={
-        "Custo_kg": st.column_config.NumberColumn(
-            "Custo estimado por kg (R$)",
-            min_value=0.0,
-            format="R$ %.2f"
-        ),
-        "Estoque_kg": st.column_config.NumberColumn(
-            "Estoque pronto (kg)",
-            min_value=0.0,
-            format="%.3f"
-        ),
-        "Origem": st.column_config.TextColumn(
-            "Origem do valor"
-        )
-    }
-)
+    dados_recheios = pd.DataFrame([
+        {
+            "Recheio": "Frango",
+            "Custo_kg": 0.0,
+            "Estoque_kg": 0.0,
+            "Origem": "A definir"
+        },
+        {
+            "Recheio": "Carne bovina",
+            "Custo_kg": 0.0,
+            "Estoque_kg": 0.0,
+            "Origem": "A definir"
+        },
+        {
+            "Recheio": "Queijo de manteiga",
+            "Custo_kg": 0.0,
+            "Estoque_kg": 0.0,
+            "Origem": "A definir"
+        },
+        {
+            "Recheio": "Presunto",
+            "Custo_kg": 0.0,
+            "Estoque_kg": 0.0,
+            "Origem": "A definir"
+        },
+        {
+            "Recheio": "Salsicha",
+            "Custo_kg": 0.0,
+            "Estoque_kg": 0.0,
+            "Origem": "A definir"
+        }
+    ])
 
-st.caption(
-    "Os custos ainda precisam ser levantados. "
-    "O estoque representa o recheio pronto disponível, "
-    "incluindo sobras de preparações anteriores."
-)
+    recheios = st.data_editor(
+        dados_recheios,
+        num_rows="dynamic",
+        width="stretch",
+        hide_index=True,
+        key="tabela_recheios",
+        column_config={
+            "Custo_kg": st.column_config.NumberColumn(
+                "Custo estimado por kg (R$)",
+                min_value=0.0,
+                format="R$ %.2f"
+            ),
+            "Estoque_kg": st.column_config.NumberColumn(
+                "Estoque pronto (kg)",
+                min_value=0.0,
+                format="%.3f"
+            ),
+            "Origem": st.column_config.TextColumn(
+                "Origem do valor"
+            )
+        }
+    )
 
-st.markdown("### Resumo do estoque de recheios")
-
-if not recheios.empty:
-    estoque_total = recheios["Estoque_kg"].sum()
-
-    st.metric(
-        "Total de recheios disponíveis",
-        f"{estoque_total:.3f} kg"
+    st.caption(
+        "Os custos ainda precisam ser levantados. "
+        "O estoque representa o recheio pronto disponível, "
+        "incluindo sobras de preparações anteriores."
     )
 
 
-st.markdown("### Custo de recheio por produto")
+    st.markdown("### Resumo do estoque de recheios")
+
+    if not recheios.empty:
+        estoque_total = recheios["Estoque_kg"].sum()
+
+        st.metric(
+            "Total de recheios disponíveis",
+            f"{estoque_total:.3f} kg"
+        )
+
+st.divider()
 
 # Organiza os custos por kg
 custos_recheios = {}
@@ -873,25 +871,31 @@ for _, produto in produtos.iterrows():
 
 resultado_custos_recheios = pd.DataFrame(resultados_recheios)
 
-st.dataframe(
-    resultado_custos_recheios,
-    use_container_width=True,
-    hide_index=True,
-    column_config={
-        "Custo do recheio (R$)": st.column_config.NumberColumn(
-            "Custo do recheio (R$)",
-            format="R$ %.4f"
-        )
-    }
-)
 
-if any(valor == 0 for valor in custos_recheios.values()):
-    st.info(
-        "Preencha os custos por kg na tabela de recheios "
-        "para obter valores reais. Custos ainda não informados "
-        "serão considerados como zero nesta simulação."
+with st.expander("📊 Detalhamento dos custos de recheios", expanded=False):
+
+    st.markdown("### Custo de recheio por produto")
+
+    st.dataframe(
+        resultado_custos_recheios,
+        width="stretch",
+        hide_index=True,
+        column_config={
+            "Custo do recheio (R$)": st.column_config.NumberColumn(
+                "Custo do recheio (R$)",
+                format="R$ %.4f"
+            )
+        }
     )
 
+    if any(valor == 0 for valor in custos_recheios.values()):
+        st.info(
+            "Preencha os custos por kg na tabela de recheios "
+            "para obter valores reais. Custos ainda não informados "
+            "serão considerados como zero nesta simulação."
+        )
+
+st.divider()
 # Cálculo do custo total por produto
 
 # Obtém o custo médio de cada receita
@@ -1002,30 +1006,32 @@ resultado_custos_produtos = pd.DataFrame(
     resultados_custos_produtos
 )
 
-st.subheader("Custo total de produção por produto")
 
-st.dataframe(
-    resultado_custos_produtos,
-    width="stretch",
-    hide_index=True,
-    column_config={
-        "Custo da massa (R$)": st.column_config.NumberColumn(
-            format="R$ %.4f"
-        ),
-        "Custo do recheio (R$)": st.column_config.NumberColumn(
-            format="R$ %.4f"
-        ),
-        "Custo do óleo (R$)": st.column_config.NumberColumn(
-            format="R$ %.4f"
-        ),
-        "Custo da farinha de rosca (R$)": st.column_config.NumberColumn(
-            format="R$ %.4f"
-        ),
-        "Custo total (R$)": st.column_config.NumberColumn(
-            format="R$ %.4f"
-        )
-    }
-)
+with st.expander("💰 Custo total de produção por produto", expanded=False):
+
+    st.dataframe(
+        resultado_custos_produtos,
+        width="stretch",
+        hide_index=True,
+        column_config={
+            "Custo da massa (R$)": st.column_config.NumberColumn(
+                format="R$ %.4f"
+            ),
+            "Custo do recheio (R$)": st.column_config.NumberColumn(
+                format="R$ %.4f"
+            ),
+            "Custo do óleo (R$)": st.column_config.NumberColumn(
+                format="R$ %.4f"
+            ),
+            "Custo da farinha de rosca (R$)": st.column_config.NumberColumn(
+                format="R$ %.4f"
+            ),
+            "Custo total (R$)": st.column_config.NumberColumn(
+                format="R$ %.4f"
+            )
+        }
+    )
+
 
 st.divider()
 
@@ -1051,34 +1057,42 @@ with col2:
 
 st.divider()
 
-st.subheader("3. Simulação de cenários")
 
-st.write(
-    "Altere a disponibilidade de ingredientes para "
-    "simular diferentes condições de produção."
-)
+with st.expander("🔎 Simular outro cenário", expanded=False):
 
-col1, col2 = st.columns(2)
-
-with col1:
-    massa_simulada = st.number_input(
-        "Massa para simulação (gramas)",
-        min_value=0.0,
-        value=float(massa_disponivel),
-        step=100.0,
-        key="massa_simulada"
+    st.write(
+        "Altere a disponibilidade de ingredientes para "
+        "avaliar diferentes condições de produção."
     )
 
-with col2:
-    recheio_simulado = st.number_input(
-        "Recheio para simulação (gramas)",
-        min_value=0.0,
-        value=float(recheio_disponivel),
-        step=100.0,
-        key="recheio_simulado"
-    )
+    col1, col2 = st.columns(2)
+
+    with col1:
+        massa_simulada = st.number_input(
+            "Massa para simulação (gramas)",
+            min_value=0.0,
+            value=float(massa_disponivel),
+            step=100.0,
+            key="massa_simulada"
+        )
+
+    with col2:
+        recheio_simulado = st.number_input(
+            "Recheio para simulação (gramas)",
+            min_value=0.0,
+            value=float(recheio_disponivel),
+            step=100.0,
+            key="recheio_simulado"
+        )
 
 st.divider()
+
+st.header("🚀 Otimização da produção")
+
+st.caption(
+    "Escolha o tipo de venda e clique no botão abaixo "
+    "para descobrir o melhor plano de produção."
+)
 
 tipo_venda = st.radio(
     "Qual cenário de venda deseja otimizar?",
