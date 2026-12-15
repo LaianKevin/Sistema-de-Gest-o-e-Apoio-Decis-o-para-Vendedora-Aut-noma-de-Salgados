@@ -552,7 +552,7 @@ dados_custos_preparo = pd.DataFrame([
 custos_preparo = st.data_editor(
     dados_custos_preparo,
     num_rows="dynamic",
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
     key="tabela_custos_preparo",
     column_config={
@@ -648,7 +648,7 @@ dados_embalagens = pd.DataFrame([
 embalagens = st.data_editor(
     dados_embalagens,
     num_rows="dynamic",
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
     key="tabela_embalagens",
     column_config={
@@ -1277,7 +1277,7 @@ if st.button("🚀 Otimizar produção", type="primary"):
                     st.dataframe(
                         tabela_quantidades,
                         hide_index=True,
-                        use_container_width=True
+                        width="stretch"
                     )
 
                     # 8. Validar a solução inteira
@@ -1360,7 +1360,7 @@ if st.button("🚀 Otimizar produção", type="primary"):
                         st.dataframe(
                             tabela_comparacao,
                             hide_index=True,
-                            use_container_width=True
+                            width="stretch"
                         )
 
                         # 11. Exibir plano de produção
